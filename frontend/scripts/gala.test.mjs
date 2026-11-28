@@ -117,10 +117,10 @@ test('state: openAt holds sales back', () => {
     assert.equal(getGalaState(at('2026-10-15T09:01:00-05:00'), g), 'on_sale');
 });
 
-test('state: boundaries in Central time (online close at noon on gala day, end of night)', () => {
+test('state: boundaries in Central time (online close at 8 PM on gala day, end of night)', () => {
     const g = variant({ endAt: null, checkout: { tickets: LINK } });
-    assert.equal(getGalaState(at('2026-11-28T11:59:00-06:00'), g), 'on_sale');
-    assert.equal(getGalaState(at('2026-11-28T12:01:00-06:00'), g), 'online_closed');
+    assert.equal(getGalaState(at('2026-11-28T19:59:00-06:00'), g), 'on_sale');
+    assert.equal(getGalaState(at('2026-11-28T20:01:00-06:00'), g), 'online_closed');
     assert.equal(getGalaState(at('2026-11-28T23:58:00-06:00'), g), 'online_closed');
     // endAt null -> past after 11:59 PM CST on Nov 28 (= 05:59 UTC Nov 29)
     assert.equal(getGalaState(at('2026-11-29T06:00:00Z'), g), 'past');
@@ -208,7 +208,7 @@ test('formatting: prices, close date, minimum price', () => {
     assert.equal(formatPrice(2500), '$2,500');
     assert.equal(minTicketPrice(gala), 30);
     assert.equal(formatWeekdayDate(gala.sales.onlineCloseAt, gala), 'Saturday, November 28');
-    assert.equal(formatTime(gala.sales.onlineCloseAt, gala), '12:00 PM');
+    assert.equal(formatTime(gala.sales.onlineCloseAt, gala), '8:00 PM');
 });
 
 test('formatting: times match even where ICU puts a narrow no-break space before AM/PM', () => {
@@ -220,7 +220,7 @@ test('formatting: times match even where ICU puts a narrow no-break space before
         return { format: (date) => formatter.format(date).replace(' ', ' ') };
     };
     try {
-        assert.equal(formatTime(gala.sales.onlineCloseAt, gala), '12:00 PM');
+        assert.equal(formatTime(gala.sales.onlineCloseAt, gala), '8:00 PM');
         assert.equal(cardTimeLabel(gala), '5:00pm to 10:00pm');
         assert.equal(timeRange(gala), '5:00 PM – 10:00 PM');
     } finally {

@@ -218,7 +218,7 @@ test('/gala: no Get Tickets buttons once online sales close', async () => {
   try {
     await blockExternal(page, origin);
     // Gala day, after online sales close (the browser re-checks its own clock).
-    await page.clock.setFixedTime(new Date('2026-11-28T14:00:00-06:00'));
+    await page.clock.setFixedTime(new Date('2026-11-28T20:30:00-06:00'));
     await page.goto(`${origin}/gala`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForFunction(() => document.documentElement.dataset.galaState === 'online_closed');
     const hero = await page.locator('#top').innerText();
@@ -236,7 +236,7 @@ test('venue change: /gala and the homepage slide flag the new location until the
   { skip: venueNotice() ? false : 'no venue change in the config (venue.previousName is null)' }, async () => {
   for (const [iso, state] of [
     ['2026-11-25T12:00:00-06:00', 'on_sale'],
-    ['2026-11-28T14:00:00-06:00', 'online_closed'],
+    ['2026-11-28T20:30:00-06:00', 'online_closed'],
     ['2026-11-29T09:00:00-06:00', 'past'],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -421,7 +421,7 @@ test('/gala: ticket section content follows the state and the checkout config',
     assert.match(text, /Student & Youth \$40 · General Admission \$65 · Champion \$95\./);
     assert.match(text, /For current students and guests 17 and younger\./);
     assert.doesNotMatch(await page.locator('body').innerText(), /student ID/i, 'no ID requirement for admission');
-    assert.equal(/Online sales close Saturday, November 28 at 12:00 PM\./.test(text), selling);
+    assert.equal(/Online sales close Saturday, November 28 at 8:00 PM\./.test(text), selling);
     assert.equal(/Tickets go on sale soon\./.test(text), STATE === 'coming_soon');
     assert.equal(/Online ticket sales have closed\./.test(text), STATE === 'online_closed');
 

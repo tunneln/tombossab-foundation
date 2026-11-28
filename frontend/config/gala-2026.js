@@ -81,14 +81,14 @@ export const gala = {
     homeSlide: {
         dateLine: 'Saturday, November 28, 2026 · Dallas', // under the title (no time on the slide)
         subline: 'An evening for the next generation. One unforgettable night for our scholars.',
-        closedSubline: 'Online sales have closed. See you tonight!', // sales close the morning of the gala
+        closedSubline: 'Online sales have closed. See you tonight!', // sales close at 8 PM on gala day
         pastSubline: 'Thank you for an unforgettable night.',
         removeAfter: '2026-12-02T23:59:59-06:00',
     },
 
     sales: {
         openAt: null, // null = on sale as soon as checkout links are configured
-        onlineCloseAt: '2026-11-28T12:00:00-06:00', // noon on gala day: online sales stay open through the morning
+        onlineCloseAt: '2026-11-28T20:00:00-06:00', // 8 PM on gala day: online sales stay open into the evening
         doorSalesAvailable: true, // TODO_CONFIRM; door tickets are limited, never sold online
     },
 
